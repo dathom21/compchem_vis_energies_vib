@@ -1,0 +1,3467 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    128021,       3457]
+NotebookOptionsPosition[    126548,       3426]
+NotebookOutlinePosition[    126997,       3443]
+CellTagsIndexPosition[    126954,       3440]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"xyzloc", "=", "\"\<H:\\\\Calc\\\\\\\\crest_conformers.xyz\>\""}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xyzcoord", "=", 
+   RowBox[{"ReadList", "[", 
+    RowBox[{"xyzloc", ",", " ", "\"\<String\>\""}], "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.9018048432369184`*^9, 3.901804869835229*^9}, {
+   3.9018050279894524`*^9, 3.9018050802998233`*^9}, 3.9018051852509203`*^9, {
+   3.90180526848689*^9, 3.90180528174437*^9}, {3.913892535435541*^9, 
+   3.913892559832135*^9}, {3.9155500688525066`*^9, 3.915550086983676*^9}, {
+   3.9155501656939845`*^9, 3.915550210227524*^9}, {3.9482046615067673`*^9, 
+   3.9482046831572456`*^9}, {3.9482049197587986`*^9, 3.9482049318228455`*^9}, 
+   3.94820598080455*^9, 3.948206020020315*^9, {3.9749016622385025`*^9, 
+   3.9749017070849705`*^9}, {3.974903151279703*^9, 3.974903152582447*^9}, {
+   3.974903185667919*^9, 3.9749031874459286`*^9}, {3.974903613480438*^9, 
+   3.974903615412678*^9}, {3.974903773838337*^9, 3.9749037750028343`*^9}, {
+   3.977307181354746*^9, 3.977307183071848*^9}, {3.9773072839604034`*^9, 
+   3.9773072962155457`*^9}, 3.977307425542948*^9, {3.9773076722681293`*^9, 
+   3.9773076916963043`*^9}, {3.97730773853784*^9, 3.9773077395610332`*^9}, {
+   3.9773079755662136`*^9, 3.977307984453823*^9}, {3.977308040173704*^9, 
+   3.9773080413052597`*^9}, {3.977308125790642*^9, 3.9773081307394295`*^9}, {
+   3.9773082029102345`*^9, 3.977308204324848*^9}, {3.9773083176437416`*^9, 
+   3.977308330910143*^9}, {3.977308369355732*^9, 3.9773083707547684`*^9}, {
+   3.977311774206465*^9, 3.97731178482411*^9}, {3.977311860668522*^9, 
+   3.977311863039894*^9}, {3.977312020990902*^9, 3.977312029429489*^9}, {
+   3.977312079964199*^9, 3.977312081104889*^9}, {3.9773121361035614`*^9, 
+   3.9773121640067368`*^9}, {3.97731221336446*^9, 3.9773122144168262`*^9}, {
+   3.977312291371683*^9, 3.9773122976839943`*^9}, {3.977312487545084*^9, 
+   3.977312488786978*^9}, {3.9773125630579033`*^9, 3.9773125891718426`*^9}, {
+   3.977312651204935*^9, 3.9773126525486317`*^9}, {3.9773127172749557`*^9, 
+   3.9773127237428627`*^9}, {3.977312799463421*^9, 3.9773128005814857`*^9}, {
+   3.979833404596607*^9, 3.9798334083790684`*^9}, {3.9799197041917458`*^9, 
+   3.979919727393099*^9}, {3.9799198353848877`*^9, 3.979919835469429*^9}, {
+   3.9799199508036785`*^9, 3.9799199532760715`*^9}, {3.979920145026573*^9, 
+   3.9799201451698704`*^9}, {3.9799203162394333`*^9, 3.979920316430767*^9}, {
+   3.980160766613405*^9, 3.980160771847746*^9}, {3.980160946502081*^9, 
+   3.980160946704876*^9}, {3.980161314344181*^9, 3.980161314470602*^9}, {
+   3.980161473580969*^9, 3.980161474051628*^9}, {3.98016163621719*^9, 
+   3.9801616363935776`*^9}, {3.9801617041124134`*^9, 3.9801617042997*^9}, {
+   3.9801621052870407`*^9, 3.9801621297167015`*^9}, 
+   3.9914018165255413`*^9},ExpressionUUID->"1ea68554-78b1-4c1c-9a64-\
+559acfe9765e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"splitpoints", "=", 
+   RowBox[{"Flatten", "[", "\[IndentingNewLine]", 
+    RowBox[{"Position", "[", 
+     RowBox[{"xyzcoord", ",", 
+      RowBox[{"s_String", "/;", 
+       RowBox[{"StringMatchQ", "[", 
+        RowBox[{"s", ",", 
+         RowBox[{"xyzcoord", "[", 
+          RowBox[{"[", "1", "]"}], "]"}]}], "]"}]}]}], "]"}], 
+    "\[IndentingNewLine]", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"splitdata", "=", 
+   RowBox[{"Partition", "[", 
+    RowBox[{"xyzcoord", ",", 
+     RowBox[{
+      RowBox[{"splitpoints", "[", 
+       RowBox[{"[", "2", "]"}], "]"}], "-", "1"}]}], "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.901805181380269*^9, 3.901805211194894*^9}, {
+   3.9018053216777987`*^9, 3.9018053376985636`*^9}, {3.901805371795661*^9, 
+   3.9018054173784056`*^9}, 3.915550129763905*^9, 3.9155502654538603`*^9, {
+   3.974901739688364*^9, 3.974901756497965*^9}, {3.9749018992084312`*^9, 
+   3.974901917247446*^9}, {3.974902050838869*^9, 3.974902087046627*^9}, {
+   3.974902149842579*^9, 3.974902170736063*^9}, {3.9749022055211296`*^9, 
+   3.974902205984226*^9}, {3.980161640817404*^9, 3.9801616418168144`*^9}},
+ CellLabel->
+  "In[107]:=",ExpressionUUID->"d1fb141e-1b1e-401e-a752-4839467e7b88"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"energies", "=", "\[IndentingNewLine]", 
+   RowBox[{"Table", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"ToExpression", "[", 
+      RowBox[{"splitdata", "[", 
+       RowBox[{"[", 
+        RowBox[{"i", ",", "2"}], "]"}], "]"}], "]"}], "\[IndentingNewLine]", ",",
+      "\[IndentingNewLine]", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       RowBox[{"Length", "[", "splitdata", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellChangeTimes->{
+  3.901805243970007*^9, {3.9018053459396415`*^9, 3.9018053528434553`*^9}, {
+   3.901805422506195*^9, 3.9018056115230246`*^9}, {3.9018056836091995`*^9, 
+   3.901805726250989*^9}, 3.915550122264678*^9, 3.915550273112033*^9, {
+   3.9749023000189915`*^9, 3.9749023020831337`*^9}},
+ CellLabel->
+  "In[109]:=",ExpressionUUID->"752414e1-c4f3-4846-8974-f24ae7ccc400"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ensminenergy", "=", 
+   RowBox[{"Min", "[", "energies", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ensrelenergies", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"energies", "-", "ensminenergy"}], ")"}], "*", "2625.5"}]}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{{3.901805745886723*^9, 3.901805802083756*^9}, 
+   3.915550278580593*^9, {3.9749023324401875`*^9, 3.974902332695652*^9}, {
+   3.974902465184229*^9, 3.974902469847969*^9}},
+ CellLabel->
+  "In[110]:=",ExpressionUUID->"b6ccb478-0093-4b2c-8c24-d299a2e78c1a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ListPlot", "[", 
+  RowBox[{"ensrelenergies", ",", " ", 
+   RowBox[{"PlotRange", "->", "Full"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"BaseStyle", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "\[Rule]", "\"\<Arial\>\""}], ",", 
+      RowBox[{"FontSize", "\[Rule]", "16"}]}], "}"}]}], ",", 
+   RowBox[{"PlotStyle", "\[Rule]", "Black"}], ",", 
+   RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+   RowBox[{"FrameLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Ensemble #\>\"", ",", "\"\<Rel. Energy [kJ/mol]\>\""}], 
+     "}"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"FrameTicks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"Automatic", ",", "None"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"Automatic", ",", "None"}], "}"}]}], "}"}]}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"FrameStyle", "->", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "Thick"}], "]"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "Thick"}], "]"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"PlotStyle", "->", "Black"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"ImageSize", "\[Rule]", " ", "Medium"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9018058214314775`*^9, 3.90180582648067*^9}, {
+  3.913893228510663*^9, 3.9138932599507866`*^9}, {3.915550105052662*^9, 
+  3.9155501055965405`*^9}, {3.9155502912599754`*^9, 3.915550315061515*^9}, {
+  3.915550575650522*^9, 3.9155507443878*^9}, {3.915550837273964*^9, 
+  3.9155508379160476`*^9}, {3.9749024770294857`*^9, 3.9749024801961193`*^9}, {
+  3.974903134764965*^9, 3.9749031358540325`*^9}},
+ CellLabel->
+  "In[112]:=",ExpressionUUID->"cb948727-1559-49aa-ada2-1ea887f232a0"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, 
+   InterpretationBox[{
+     TagBox[
+      TagBox[
+       {GrayLevel[0], PointSize[0.007333333333333334], AbsoluteThickness[2], 
+        StyleBox[PointBox[CompressedData["
+1:eJxV1HlUVHUfx/ELWoppIqGAaAyGgEI4KMri9gE3UJGLgAyrF4ZlYIChNASz
+vGZkChIaCghxRkXCU9AAIjyPmQMuiUtOto1r4y4qNS4YPqI899Tv+0fzD+fF
+937u+xwOZ5yTNctTLTnpY8Fxf//8+2Oey/37A043ZlOd+lf2+6HgZAstQsue
+MluDs7zXlNDdz2wLrvpM0kiH4fjH9hCrJoeca7FhHgcu5ZZDlODILIO4bWfA
+0u63mCdAO3J2WILLRGYXmE443dlTR3aFEFW2xi3Rldkd4nexc4/uI0+GqTXj
+4ll7N2ZPaAebb+0e687sBf3OCYfrN5LlEA9YXZ7xH7I3uJJ9PbsHeTBPhbbr
+yLJBp72Yp8H0vUP5XMspzD4ozft8YIFazjwdspaoRuESeQbkdVsf3H/qzewL
+3SfcmF19ZD+Ymqp71UFTmf2hDy/6uC+eHADh9pMJ9UXkmRDDX6t4q4w8C9qC
+vDEdVeTZKJ0RdER5lDwHps2f+v96ijwXYtihe/N+IgPiAwcnWcK0fywCOH0z
+oG87MxcIKIbs9rH3YfdAmGPWHfTIYeaCIPvhh+JZDXQPgqkl1XlH2nR2nwe9
+54srbbnM4jzwRt9ZrZvpPh/ix041g11nsPt8aB+sjXIGM7cApm+9j8WupvsC
+8O2VEycU0H0hTNfX7Bp2hO4LoeMhlo72ZfdFUn+jzz5PZnER+MavLC8upHsw
+hLbI6VdVdA+GPLV1hzyb7iFAf/++TZ10D4F4OPR8/xA/dl8Mc/Re740jmMXF
+0G4JnpTrRPcl4JZUHLNbQvcl4LN78suX0n0puIHlmp8q6b4U1knRxVwV3UOh
+2zQlB210D4X2zpqhp0x0XwaxZkOVbIg/uy+Dvjz/v+rJzFwYDJ8Z8h6+T/cw
+yN7263OuozsP4UXM9bZOZvDI9T78/pOj9DwP/vVW12ADs1764yr9t1Z10z4c
+wvHg1YX9tA8H1x68auwj2ofD5H01J3ROANuHgx8T9cu2NGZuOcwhDvM0G5gh
++UzIX5qvmcXlMDm7qL48S3vpvvzMvEIT7SPA2wTvVz6jfQS4g6lr8+fMZPsI
+GMZ++V2gilkfAVP0tmcBO5m5SMiniyXaHmZEQvZBzqoA61lsHwmu+bJ6hYpZ
+Hwlz7taF68hcFAwTfHTX1jIjCvqQ8jrNadpHQaYr6jx9nvbS88XPmv0u0H4F
+zFfzOmp+p/0KWDs2WAzuob10n/P7zoTntF8BWVVDo+/g2WwfDYEreVOwZUY0
+rDe0NV2wYxajgY9G79ksZ9ZHQz780iK/QNoroGsuK3eOpr0ChlfCoxsUtJfu
+5ne6m+Jor4D5VlCAk5L2MdDq+sJa3qF9DEyzs3sUW2gfA/HrSbdlxbSXnt+o
+/2RKNe1joX94qJPvpH0s0GO8YTbQXrLfno43f6Z9LHI/9nktxkj7OOgyura6
+XqK95PPP8tou0z4O1olTPyy5Tfs4mCaqnzrepX08DK0zqz16aB8P7YsjFrb9
+tI+HsPiRwXb0HLaPh3n80ebd/sxcAnRrvfmgaGYkQPi09NU9SmYxAfIjlQ+O
+vUv7BMgWLbMoz6d9Isx+lVY9ZCTCuvTmt9r3aZ8I+fzgQaPKaJ+I3ILVQ2N3
+0n4l+MdXaqfpaL8SuTu97wQ00X4l5FURiG2m/UoI5qAJww7QXoBOde6KVQez
+TICY4RDz4Cy9T4D2cmhrm5FZEMBP6so5e5PeL0AINN7Y0cusFWCe3f2ej9Vc
+1pOeP759841RzCYB3MQhE4fZMnNJMFzfG9E/jlmWBHzjITa4MiMJQu/zlqpJ
+zEIS+NX3hjUuZRaTYHp7GR8fz6xNgvWp4btb11Bfer7gentQPvWToG3d01JS
+RP1kmOIcp9WVUD8Z/LquX/5XQf1kiMfOeIyopn4ycis2Fci+oL7kN6+mXa6h
+fjLMF3wU809RPxlcQe7C2kfUl563fSWaf0x9JYTfFCO22YH1lZAPelxjHMcM
+JRD5QXqXE7OgRF+F2nKaC7OohCGkseLAZGat9L7dXm5PPJn1SthPdXF192I2
+KeFu9crln6cycyk4ebvUbj+onwKdcsHI/kDqp8AcfHFb13zqpwDXx1d5raB+
+CoZW7HXK+pD6KbDfeq/10Xrqp8BvZUtTy+fUl54f7ROm+oL6qeC9qs9G11M/
+FfU2fm7rDlA/FaJrDe94nPqpkC/qPWx5gvqpMP52aoPFL9RPhfncw79qyfpU
+9NmVtpbcoH4qFGM+r1x/k/ppsO/sfFt/n/pp4JuSvQsfUD8NRl3NjfRe6qch
+/93APJfn1E+DynCt1nGA+mkYOmalfdwbgayfhvrH9yKmODOb0gCDzbdObzFz
+6dL/X2+7zURmWTrcR66/XejLjHT0zVRMekwW0qGtrSi7P4tZTId58jLfajBr
+02FcFSXaLqV+uvR9tGttXCT10yG/YhWoEKivQv2T7sMnU6ivgnDxgiqjgPoq
+nNzkmcZtp75K+v7auF+2i/oqaO8aaz8ja1UoDTjT93oV9VVof+G6+E419VUw
+WZ3LOtBI/Qz0lfnFN31D/QzcLVnzzh9kZEDmJT7ybaJ+BvjC+yZZHfUzIBSL
+Fg3t1M9ARV5EUcN31M+A3jG4/6uj1M8Ajh+6mnmC+pkwhv14fcpv1M+EIuTS
+uGtkZMI99L2Lx+9RPxN85ZpPbvVSPxPascI3P76kfibaPWTFWyyCWD8ThqZD
+v/q/ymzKhN/i3CFdQ5g5Ndo7mhfdJsvUQIXD8TeGMUMNU23h9Jc2zIIaufHG
+7nN2zKIa9X889SkZz6xVI3/y2bL33KivRsXeEeM83KkvvX9LYfKrHtTPAtrd
+Rome1M9Cnz7k/nRf6mfBcKdO+1MA9bOg+/PP4tGB1M8Ct97y5Mwg6ksu4azn
+hlI/C+4VO5aMD6d+Fvgzs4NCo6ifDXHAl3+uoH42rI1w2y9QX/L3J85nJVM/
+G9rgmIerldTPRr7mYJ1NOvWl57N3xKuyqZ8Nv5t3Q/LepX42+IiXtgMfUT8H
+Q4s4l9OfUj8HivUtk34kIwdGz4MDbcXUzwFkmqaiMurnwOz6p3dHJfVzoLvf
+5mm3l/rSve3AKsU+6ufAb22d/5791NfAvbvjTmID9TXgXqaW72qjvga5dtMa
+m8mCdC/rW/70MPU10A0fPOB0hPqS7ZsulHdSX4PgwGuGS2STBuabDbILx6if
+C9Wm5ikR3wfh/yZqaO0=
+          "]],
+         FontFamily->"Arial",
+         FontSize->16]},
+       Annotation[#, "Charting`Private`Tag#1"]& ],
+      {"WolframDynamicHighlight", <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>}], 
+     StyleBox[
+      DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+        Slot["HighlightElements"], 
+        Slot["LayoutOptions"], 
+        Slot["Meta"], 
+        Charting`HighlightActionFunction["DynamicHighlight", {{
+           Annotation[{
+             Directive[
+              PointSize[0.007333333333333334], 
+              AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+              GrayLevel[0]], 
+             Point[CompressedData["
+1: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
+C9Wm5ikR3wfh/yZqaO0=
+              "]]}, "Charting`Private`Tag#1"]}}, <|
+         "HighlightElements" -> <|
+           "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+          "LayoutOptions" -> <|
+           "PanelPlotLayout" -> <||>, 
+            "PlotRange" -> {{0, 256.}, {0, 37.557226144954996`}}, 
+            "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+            "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+            "LabelStyle" -> {
+              Directive[
+               GrayLevel[0], 
+               Thickness[Large]], FontFamily -> "Arial", FontSize -> 16}, 
+            "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+              Directive[
+               PointSize[0.007333333333333334], 
+               AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+               GrayLevel[0]]}, 
+            "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                (Identity[#]& )[
+                 Part[#, 1]], 
+                (Identity[#]& )[
+                 Part[#, 2]]}& ), 
+              "ScalingFunctions" -> {{Identity, Identity}, {
+                Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+            False|>, 
+          "Meta" -> <|
+           "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+            ListPlot, "GroupHighlight" -> False|>|>]]& )[<|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, 
+           "PlotRange" -> {{0, 256.}, {0, 37.557226144954996`}}, 
+           "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+           "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+           "LabelStyle" -> {
+             Directive[
+              GrayLevel[0], 
+              Thickness[Large]], FontFamily -> "Arial", FontSize -> 16}, 
+           "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+             Directive[
+              PointSize[0.007333333333333334], 
+              AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+              GrayLevel[0]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           ListPlot, "GroupHighlight" -> False|>|>],
+       ImageSizeCache->{{4.503599627370496*^15, -4.503599627370496*^15}, {
+        4.503599627370496*^15, -4.503599627370496*^15}}],
+      Selectable->False]},
+    Annotation[{{
+       Annotation[{
+         Directive[
+          PointSize[0.007333333333333334], 
+          AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+          GrayLevel[0]], 
+         Point[CompressedData["
+1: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
+C9Wm5ikR3wfh/yZqaO0=
+          "]]}, "Charting`Private`Tag#1"]}}, <|
+     "HighlightElements" -> <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+      "LayoutOptions" -> <|
+       "PanelPlotLayout" -> <||>, 
+        "PlotRange" -> {{0, 256.}, {0, 37.557226144954996`}}, 
+        "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+        "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+        "LabelStyle" -> {
+          Directive[
+           GrayLevel[0], 
+           Thickness[Large]], FontFamily -> "Arial", FontSize -> 16}, 
+        "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+          Directive[
+           PointSize[0.007333333333333334], 
+           AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+           GrayLevel[0]]}, 
+        "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& ), 
+          "ScalingFunctions" -> {{Identity, Identity}, {
+            Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+      "Meta" -> <|
+       "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+        ListPlot, "GroupHighlight" -> False|>|>, 
+     "DynamicHighlight"]], {{}, {}}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  BaseStyle->{FontFamily -> "Arial", FontSize -> 16},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      TagBox["\"Rel. Energy [kJ/mol]\"", HoldForm], TraditionalForm], None}, {
+     FormBox[
+      TagBox["\"Ensemble #\"", HoldForm], TraditionalForm], None}},
+  FrameStyle->Directive[
+    GrayLevel[0], 
+    Thickness[Large]],
+  FrameTicks->{{Automatic, None}, {Automatic, None}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImageSize->Medium,
+  LabelStyle->Directive[
+    GrayLevel[0], 
+    Thickness[Large]],
+  Method->{
+   "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "DefaultPlotStyle" -> {
+      Directive[
+       RGBColor[0.24, 0.6, 0.8], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.95, 0.627, 0.1425], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.455, 0.7, 0.21], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.922526, 0.385626, 0.209179], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.578, 0.51, 0.85], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.772079, 0.431554, 0.102387], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.4, 0.64, 1.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[1., 0.75, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.8, 0.4, 0.76], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.637, 0.65, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.915, 0.3325, 0.2125], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.40082222609352647`, 0.5220066643438841, 0.85], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9728288904374106, 0.621644452187053, 0.07336199581899142], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.736782672705901, 0.358, 0.5030266573755369], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.28026441037696703`, 0.715, 0.4292089322474965], 
+       AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+    "PointSizeFunction" -> "SmallPointSize", "RangePadding" -> Scaled[0.05], 
+    "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> Automatic, 
+    "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+    "IncludeHighlighting" -> "CurrentPoint", "HighlightStyle" -> Automatic, 
+    "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotInteractivity:>True,
+  PlotRange->{{0, 256.}, {0, 37.557226144954996`}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.02], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{
+  3.901805828450577*^9, 3.901805919402804*^9, 3.9018069131747513`*^9, 
+   3.901807008175288*^9, 3.901812247321892*^9, 3.913893093621954*^9, {
+   3.9138932316804056`*^9, 3.913893260405303*^9}, 3.915550107277076*^9, {
+   3.9155502818506603`*^9, 3.915550315954069*^9}, 3.9155506232457714`*^9, {
+   3.9155506585588207`*^9, 3.9155506681861897`*^9}, {3.915550733135504*^9, 
+   3.9155507452832146`*^9}, 3.9155508391966906`*^9, 3.9157083751116714`*^9, 
+   3.9482049421875*^9, 3.948206029594673*^9, 3.974902482126087*^9, 
+   3.97490316580027*^9, 3.974903225366106*^9, 3.974903622346857*^9, 
+   3.974903781178583*^9, 3.977307199454996*^9, 3.977307302910864*^9, 
+   3.9773074343351097`*^9, 3.977307701195753*^9, 3.9773077462205315`*^9, 
+   3.9773079935078335`*^9, 3.977308050516432*^9, 3.9773081434166107`*^9, 
+   3.9773082126889*^9, 3.9773083422430267`*^9, 3.9773083803718224`*^9, 
+   3.977311799184864*^9, 3.9773118733455505`*^9, 3.977312038539009*^9, 
+   3.9773120923467274`*^9, 3.977312173641617*^9, 3.977312223004036*^9, 
+   3.9773123335986176`*^9, 3.977312396258934*^9, 3.977312497659073*^9, 
+   3.9773126139875374`*^9, 3.977312662493183*^9, 3.977312737045431*^9, 
+   3.977312810109318*^9, 3.979833481403839*^9, 3.979919737668932*^9, 
+   3.9799198417860794`*^9, 3.979919963218889*^9, {3.979920151411148*^9, 
+   3.9799201555398235`*^9}, 3.979920326271866*^9, 3.97992061014365*^9, 
+   3.980160784000952*^9, 3.9801609634289684`*^9, {3.9801613246165123`*^9, 
+   3.9801613458572464`*^9}, 3.9801614862110996`*^9, 3.980161648577074*^9, 
+   3.98016172063484*^9, {3.9801621176178894`*^9, 3.980162138045353*^9}},
+ CellLabel->
+  "Out[112]=",ExpressionUUID->"54a649f1-59c0-2f4a-b9aa-454eea4a52d2"]
+}, Open  ]],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"labeledrelenergy", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       RowBox[{"ensrelenergies", "[", 
+        RowBox[{"[", "i", "]"}], "]"}], ",", 
+       RowBox[{"energies", "[", 
+        RowBox[{"[", "i", "]"}], "]"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "1", ",", 
+       RowBox[{"Length", "[", "ensrelenergies", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"sortedenergies", "=", 
+   RowBox[{"SortBy", "[", 
+    RowBox[{"labeledrelenergy", ",", 
+     RowBox[{
+      RowBox[{"#", "[", 
+       RowBox[{"[", "2", "]"}], "]"}], "&"}]}], "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.9749025406518364`*^9, 3.974902608354044*^9}, {
+  3.9749027040581093`*^9, 3.9749027212821865`*^9}},
+ CellLabel->
+  "In[113]:=",ExpressionUUID->"8e25951b-c5df-c340-87df-f4ac909798ee"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ListPlot", "[", 
+  RowBox[{
+   RowBox[{"sortedenergies", "[", 
+    RowBox[{"[", 
+     RowBox[{"All", ",", "2"}], "]"}], "]"}], ",", " ", 
+   RowBox[{"PlotRange", "->", "Full"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"BaseStyle", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "\[Rule]", "\"\<Arial\>\""}], ",", 
+      RowBox[{"FontSize", "\[Rule]", "16"}]}], "}"}]}], ",", 
+   RowBox[{"PlotStyle", "\[Rule]", "Black"}], ",", 
+   RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+   RowBox[{"FrameLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Ensemble #\>\"", ",", "\"\<Rel. Energy [kJ/mol]\>\""}], 
+     "}"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"FrameTicks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"Automatic", ",", "None"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"Automatic", ",", "None"}], "}"}]}], "}"}]}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"FrameStyle", "->", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "Thick"}], "]"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "Thick"}], "]"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"PlotStyle", "->", "Black"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"ImageSize", "\[Rule]", " ", "Medium"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9018058214314775`*^9, 3.90180582648067*^9}, {
+  3.913893228510663*^9, 3.9138932599507866`*^9}, {3.915550105052662*^9, 
+  3.9155501055965405`*^9}, {3.9155502912599754`*^9, 3.915550315061515*^9}, {
+  3.915550575650522*^9, 3.9155507443878*^9}, {3.915550837273964*^9, 
+  3.9155508379160476`*^9}, {3.9749024770294857`*^9, 3.9749024801961193`*^9}, {
+  3.97490311223481*^9, 3.974903142515257*^9}},
+ CellLabel->
+  "In[115]:=",ExpressionUUID->"f005f7a6-9a92-8540-9a61-3b6e6bf3abc3"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, 
+   InterpretationBox[{
+     TagBox[
+      TagBox[
+       {GrayLevel[0], PointSize[0.007333333333333334], AbsoluteThickness[2], 
+        StyleBox[PointBox[CompressedData["
+1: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
+XKg2NU+J+D4I/wcXKmjt
+          "]],
+         FontFamily->"Arial",
+         FontSize->16]},
+       Annotation[#, "Charting`Private`Tag#1"]& ],
+      {"WolframDynamicHighlight", <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>}], 
+     StyleBox[
+      DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+        Slot["HighlightElements"], 
+        Slot["LayoutOptions"], 
+        Slot["Meta"], 
+        Charting`HighlightActionFunction["DynamicHighlight", {{
+           Annotation[{
+             Directive[
+              PointSize[0.007333333333333334], 
+              AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+              GrayLevel[0]], 
+             Point[CompressedData["
+1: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
+XKg2NU+J+D4I/wcXKmjt
+              "]]}, "Charting`Private`Tag#1"]}}, <|
+         "HighlightElements" -> <|
+           "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+          "LayoutOptions" -> <|
+           "PanelPlotLayout" -> <||>, 
+            "PlotRange" -> {{0, 256.}, {0, 37.557226144954996`}}, 
+            "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+            "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+            "LabelStyle" -> {
+              Directive[
+               GrayLevel[0], 
+               Thickness[Large]], FontFamily -> "Arial", FontSize -> 16}, 
+            "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+              Directive[
+               PointSize[0.007333333333333334], 
+               AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+               GrayLevel[0]]}, 
+            "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                (Identity[#]& )[
+                 Part[#, 1]], 
+                (Identity[#]& )[
+                 Part[#, 2]]}& ), 
+              "ScalingFunctions" -> {{Identity, Identity}, {
+                Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+            False|>, 
+          "Meta" -> <|
+           "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+            ListPlot, "GroupHighlight" -> False|>|>]]& )[<|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, 
+           "PlotRange" -> {{0, 256.}, {0, 37.557226144954996`}}, 
+           "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+           "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+           "LabelStyle" -> {
+             Directive[
+              GrayLevel[0], 
+              Thickness[Large]], FontFamily -> "Arial", FontSize -> 16}, 
+           "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+             Directive[
+              PointSize[0.007333333333333334], 
+              AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+              GrayLevel[0]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           ListPlot, "GroupHighlight" -> False|>|>],
+       ImageSizeCache->{{4.503599627370496*^15, -4.503599627370496*^15}, {
+        4.503599627370496*^15, -4.503599627370496*^15}}],
+      Selectable->False]},
+    Annotation[{{
+       Annotation[{
+         Directive[
+          PointSize[0.007333333333333334], 
+          AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+          GrayLevel[0]], 
+         Point[CompressedData["
+1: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
+XKg2NU+J+D4I/wcXKmjt
+          "]]}, "Charting`Private`Tag#1"]}}, <|
+     "HighlightElements" -> <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+      "LayoutOptions" -> <|
+       "PanelPlotLayout" -> <||>, 
+        "PlotRange" -> {{0, 256.}, {0, 37.557226144954996`}}, 
+        "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+        "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+        "LabelStyle" -> {
+          Directive[
+           GrayLevel[0], 
+           Thickness[Large]], FontFamily -> "Arial", FontSize -> 16}, 
+        "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+          Directive[
+           PointSize[0.007333333333333334], 
+           AbsoluteThickness[2], FontFamily -> "Arial", FontSize -> 16, 
+           GrayLevel[0]]}, 
+        "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& ), 
+          "ScalingFunctions" -> {{Identity, Identity}, {
+            Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+      "Meta" -> <|
+       "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+        ListPlot, "GroupHighlight" -> False|>|>, 
+     "DynamicHighlight"]], {{}, {}}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  BaseStyle->{FontFamily -> "Arial", FontSize -> 16},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      TagBox["\"Rel. Energy [kJ/mol]\"", HoldForm], TraditionalForm], None}, {
+     FormBox[
+      TagBox["\"Ensemble #\"", HoldForm], TraditionalForm], None}},
+  FrameStyle->Directive[
+    GrayLevel[0], 
+    Thickness[Large]],
+  FrameTicks->{{Automatic, None}, {Automatic, None}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImageSize->Medium,
+  LabelStyle->Directive[
+    GrayLevel[0], 
+    Thickness[Large]],
+  Method->{
+   "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "DefaultPlotStyle" -> {
+      Directive[
+       RGBColor[0.24, 0.6, 0.8], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.95, 0.627, 0.1425], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.455, 0.7, 0.21], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.922526, 0.385626, 0.209179], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.578, 0.51, 0.85], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.772079, 0.431554, 0.102387], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.4, 0.64, 1.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[1., 0.75, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.8, 0.4, 0.76], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.637, 0.65, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.915, 0.3325, 0.2125], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.40082222609352647`, 0.5220066643438841, 0.85], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9728288904374106, 0.621644452187053, 0.07336199581899142], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.736782672705901, 0.358, 0.5030266573755369], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.28026441037696703`, 0.715, 0.4292089322474965], 
+       AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+    "PointSizeFunction" -> "SmallPointSize", "RangePadding" -> Scaled[0.05], 
+    "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> Automatic, 
+    "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+    "IncludeHighlighting" -> "CurrentPoint", "HighlightStyle" -> Automatic, 
+    "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotInteractivity:>True,
+  PlotRange->{{0, 256.}, {0, 37.557226144954996`}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.02], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.9749031205295353`*^9, 3.9749031963853416`*^9}, 
+   3.974903236850107*^9, 3.974903633422222*^9, 3.974903812283497*^9, 
+   3.977307308846283*^9, 3.9773074615359936`*^9, 3.977307705786436*^9, 
+   3.977307770334299*^9, 3.9773079977083664`*^9, 3.9773080543222923`*^9, 
+   3.977308147555538*^9, 3.977308227141279*^9, 3.977308345885355*^9, 
+   3.977308392439953*^9, 3.9773118046102505`*^9, 3.977311882943014*^9, 
+   3.977312044163044*^9, 3.9773121019362946`*^9, 3.9773121782441597`*^9, 
+   3.977312235365801*^9, 3.977312338818779*^9, 3.9773124008633633`*^9, 
+   3.97731251158449*^9, 3.977312621044344*^9, 3.9773126742630424`*^9, 
+   3.977312742994871*^9, 3.977312821388855*^9, 3.9798334911705284`*^9, 
+   3.9799197428015575`*^9, 3.9799198448394775`*^9, 3.9799200983132534`*^9, 
+   3.979920159237446*^9, 3.9799203302933655`*^9, 3.9799206196399784`*^9, 
+   3.9801607958326645`*^9, 3.980160970263239*^9, 3.980161354706545*^9, 
+   3.980161493277563*^9, 3.980161654157713*^9, 3.9801617302267113`*^9, {
+   3.9801621221532*^9, 3.9801621423375053`*^9}},
+ CellLabel->
+  "Out[115]=",ExpressionUUID->"8ca323e2-50c7-f045-9143-1ff4236cc23d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"pr", "[", "n_", "]"}], ":=", 
+  RowBox[{"NumberForm", "[", 
+   RowBox[{"n", ",", "Infinity", ",", 
+    RowBox[{"ExponentFunction", "\[Rule]", 
+     RowBox[{"(", 
+      RowBox[{"Null", "&"}], ")"}]}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Transpose", "[", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"sortedenergies", "[", 
+      RowBox[{"[", 
+       RowBox[{"All", ",", "1"}], "]"}], "]"}], ",", 
+     RowBox[{"sortedenergies", "[", 
+      RowBox[{"[", 
+       RowBox[{"All", ",", "2"}], "]"}], "]"}], ",", 
+     RowBox[{"pr", "/@", 
+      RowBox[{"sortedenergies", "[", 
+       RowBox[{"[", 
+        RowBox[{"All", ",", "3"}], "]"}], "]"}]}]}], "}"}], "]"}], "//", 
+  "TableForm"}]}], "Input",
+ CellChangeTimes->{{3.9749027343605785`*^9, 3.9749027393878536`*^9}, {
+   3.974903960350273*^9, 3.9749039771791267`*^9}, {3.9749040072548466`*^9, 
+   3.974904101118582*^9}, 3.980160828671667*^9},
+ CellLabel->
+  "In[118]:=",ExpressionUUID->"085f14fe-77a0-7e40-ab87-75cad1eae8fa"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {"1", "0.`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.77296116\"\>",
+        ShowStringCharacters->False],
+       -540.77296116,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"2", "0.3503204650139651`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.77282773\"\>",
+        ShowStringCharacters->False],
+       -540.77282773,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"3", "1.4112062501681066`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7724236599999\"\>",
+        ShowStringCharacters->False],
+       -540.77242366,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"4", "1.8069741201180705`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.77227292\"\>",
+        ShowStringCharacters->False],
+       -540.77227292,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"5", "3.5122363701407266`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.77162342\"\>",
+        ShowStringCharacters->False],
+       -540.77162342,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"6", "4.67559542009883`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.77118032\"\>",
+        ShowStringCharacters->False],
+       -540.77118032,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"7", "6.8440746351489`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.77035439\"\>",
+        ShowStringCharacters->False],
+       -540.77035439,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"8", "9.955659705047537`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76916925\"\>",
+        ShowStringCharacters->False],
+       -540.76916925,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"9", "10.571024395183315`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7689348699999\"\>",
+        ShowStringCharacters->False],
+       -540.76893487,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"10", "10.825461599949847`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7688379600001\"\>",
+        ShowStringCharacters->False],
+       -540.76883796,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"11", "11.183894860131375`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76870144\"\>",
+        ShowStringCharacters->False],
+       -540.76870144,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"12", "11.323755245043913`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76864817\"\>",
+        ShowStringCharacters->False],
+       -540.76864817,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"13", "11.548445535091503`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7685625899999\"\>",
+        ShowStringCharacters->False],
+       -540.76856259,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"14", "12.052016435193138`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76837079\"\>",
+        ShowStringCharacters->False],
+       -540.76837079,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"15", "12.257146749946855`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7682926600001\"\>",
+        ShowStringCharacters->False],
+       -540.76829266,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"16", "12.361746669945433`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76825282\"\>",
+        ShowStringCharacters->False],
+       -540.76825282,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"17", "13.50709478994304`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76781658\"\>",
+        ShowStringCharacters->False],
+       -540.76781658,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"18", "15.396509610091755`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76709694\"\>",
+        ShowStringCharacters->False],
+       -540.76709694,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"19", "15.504391405007425`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76705585\"\>",
+        ShowStringCharacters->False],
+       -540.76705585,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"20", "16.419036839963667`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7667074800001\"\>",
+        ShowStringCharacters->False],
+       -540.76670748,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"21", "16.85694398491171`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76654069\"\>",
+        ShowStringCharacters->False],
+       -540.76654069,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"22", "17.964537415106122`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76611883\"\>",
+        ShowStringCharacters->False],
+       -540.76611883,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"23", "17.971101164940308`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76611633\"\>",
+        ShowStringCharacters->False],
+       -540.76611633,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"24", "18.259459830051014`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7660065\"\>",
+        ShowStringCharacters->False],
+       -540.7660065,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"25", "18.36316707993842`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.765967\"\>",
+        ShowStringCharacters->False],
+       -540.765967,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"26", "18.545534310140624`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76589754\"\>",
+        ShowStringCharacters->False],
+       -540.76589754,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"27", "18.578668120158454`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76588492\"\>",
+        ShowStringCharacters->False],
+       -540.76588492,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"28", "18.60841503517588`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7658735899999\"\>",
+        ShowStringCharacters->False],
+       -540.76587359,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"29", "18.763240770020786`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76581462\"\>",
+        ShowStringCharacters->False],
+       -540.76581462,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"30", "18.79233131011449`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76580354\"\>",
+        ShowStringCharacters->False],
+       -540.76580354,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"31", "18.8252550799657`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.765791\"\>",
+        ShowStringCharacters->False],
+       -540.765791,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"32", "19.36377138502985`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76558589\"\>",
+        ShowStringCharacters->False],
+       -540.76558589,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"33", "19.57410019002714`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76550578\"\>",
+        ShowStringCharacters->False],
+       -540.76550578,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"34", "20.094553055089136`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76530755\"\>",
+        ShowStringCharacters->False],
+       -540.76530755,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"35", "20.430354504927834`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7651796500001\"\>",
+        ShowStringCharacters->False],
+       -540.76517965,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"36", "20.6767051701446`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7650858199999\"\>",
+        ShowStringCharacters->False],
+       -540.76508582,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"37", "21.40071305020308`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76481006\"\>",
+        ShowStringCharacters->False],
+       -540.76481006,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"38", "21.440305589971786`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76479498\"\>",
+        ShowStringCharacters->False],
+       -540.76479498,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"39", "21.53792168010142`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7647578\"\>",
+        ShowStringCharacters->False],
+       -540.7647578,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"40", "22.148507960028383`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76452524\"\>",
+        ShowStringCharacters->False],
+       -540.76452524,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"41", "22.250508635054416`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76448639\"\>",
+        ShowStringCharacters->False],
+       -540.76448639,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"42", "22.454509985106483`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76440869\"\>",
+        ShowStringCharacters->False],
+       -540.76440869,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"43", "22.4731772899907`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7644015800001\"\>",
+        ShowStringCharacters->False],
+       -540.76440158,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"44", "22.74625554491911`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7642975700001\"\>",
+        ShowStringCharacters->False],
+       -540.76429757,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"45", "23.084236159994077`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76416884\"\>",
+        ShowStringCharacters->False],
+       -540.76416884,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"46", "23.174395830178355`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7641345\"\>",
+        ShowStringCharacters->False],
+       -540.7641345,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"47", "23.27676407519749`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76409551\"\>",
+        ShowStringCharacters->False],
+       -540.76409551,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"48", "23.4096406299426`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7640449\"\>",
+        ShowStringCharacters->False],
+       -540.7640449,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"49", "23.426522595201448`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76403847\"\>",
+        ShowStringCharacters->False],
+       -540.76403847,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"50", "23.759882330192568`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7639114999999\"\>",
+        ShowStringCharacters->False],
+       -540.7639115,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"51", "24.03120149991946`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76380816\"\>",
+        ShowStringCharacters->False],
+       -540.76380816,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"52", "24.052783110026155`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76379994\"\>",
+        ShowStringCharacters->False],
+       -540.76379994,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"53", "24.12280519505532`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76377327\"\>",
+        ShowStringCharacters->False],
+       -540.76377327,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"54", "24.293331420117283`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7637083199999\"\>",
+        ShowStringCharacters->False],
+       -540.76370832,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"55", "24.299186284986092`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76370609\"\>",
+        ShowStringCharacters->False],
+       -540.76370609,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"56", "24.60088248993179`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7635911800001\"\>",
+        ShowStringCharacters->False],
+       -540.76359118,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"57", "24.605477114994812`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76358943\"\>",
+        ShowStringCharacters->False],
+       -540.76358943,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"58", "24.715826880077373`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7635474\"\>",
+        ShowStringCharacters->False],
+       -540.7635474,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"59", "24.87808278014529`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7634856\"\>",
+        ShowStringCharacters->False],
+       -540.7634856,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"60", "25.027841300149248`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76342856\"\>",
+        ShowStringCharacters->False],
+       -540.76342856,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"61", "25.16570630497131`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76337605\"\>",
+        ShowStringCharacters->False],
+       -540.76337605,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"62", "25.484153200071717`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76325476\"\>",
+        ShowStringCharacters->False],
+       -540.76325476,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"63", "25.648955835070524`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76319199\"\>",
+        ShowStringCharacters->False],
+       -540.76319199,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"64", "25.760618350000527`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76314946\"\>",
+        ShowStringCharacters->False],
+       -540.76314946,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"65", "25.765449269952512`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7631476200001\"\>",
+        ShowStringCharacters->False],
+       -540.76314762,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"66", "25.813600939944365`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76312928\"\>",
+        ShowStringCharacters->False],
+       -540.76312928,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"67", "25.912529779921442`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7630916\"\>",
+        ShowStringCharacters->False],
+       -540.7630916,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"69", "25.945716099980928`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7630789600001\"\>",
+        ShowStringCharacters->False],
+       -540.76307896,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"68", "25.986411350027424`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76306346\"\>",
+        ShowStringCharacters->False],
+       -540.76306346,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"70", "26.2433690350025`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76296559\"\>",
+        ShowStringCharacters->False],
+       -540.76296559,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"71", "26.400662740014297`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76290568\"\>",
+        ShowStringCharacters->False],
+       -540.76290568,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"72", "26.50560397498515`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76286571\"\>",
+        ShowStringCharacters->False],
+       -540.76286571,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"73", "26.673583465116224`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76280173\"\>",
+        ShowStringCharacters->False],
+       -540.76280173,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"74", "26.803335675069206`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76275231\"\>",
+        ShowStringCharacters->False],
+       -540.76275231,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"75", "26.877033460029395`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76272424\"\>",
+        ShowStringCharacters->False],
+       -540.76272424,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"76", "26.974176960082616`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76268724\"\>",
+        ShowStringCharacters->False],
+       -540.76268724,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"77", "27.244025850135586`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76258446\"\>",
+        ShowStringCharacters->False],
+       -540.76258446,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"78", "27.407253185078673`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76252229\"\>",
+        ShowStringCharacters->False],
+       -540.76252229,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"79", "27.58683738516254`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76245389\"\>",
+        ShowStringCharacters->False],
+       -540.76245389,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"80", "27.928231149960254`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76232386\"\>",
+        ShowStringCharacters->False],
+       -540.76232386,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"81", "28.063391890024945`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76227238\"\>",
+        ShowStringCharacters->False],
+       -540.76227238,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"82", "28.407568684940998`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7621412900001\"\>",
+        ShowStringCharacters->False],
+       -540.76214129,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"83", "28.40814629510072`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76214107\"\>",
+        ShowStringCharacters->False],
+       -540.76214107,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"84", "28.480006230095398`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7621137\"\>",
+        ShowStringCharacters->False],
+       -540.7621137,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"85", "28.794672405181473`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76199385\"\>",
+        ShowStringCharacters->False],
+       -540.76199385,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"86", "28.823421630004418`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7619829\"\>",
+        ShowStringCharacters->False],
+       -540.7619829,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"87", "28.84852140991717`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7619733400001\"\>",
+        ShowStringCharacters->False],
+       -540.76197334,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"88", "28.873516170045093`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76196382\"\>",
+        ShowStringCharacters->False],
+       -540.76196382,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"89", "28.92584238506521`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76194389\"\>",
+        ShowStringCharacters->False],
+       -540.76194389,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"90", "28.981896810058004`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76192254\"\>",
+        ShowStringCharacters->False],
+       -540.76192254,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"91", "29.016474645027415`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76190937\"\>",
+        ShowStringCharacters->False],
+       -540.76190937,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"92", "29.079591664951636`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7618853300001\"\>",
+        ShowStringCharacters->False],
+       -540.76188533,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"93", "29.093165499974077`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76188016\"\>",
+        ShowStringCharacters->False],
+       -540.76188016,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"94", "29.18960011506192`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76184343\"\>",
+        ShowStringCharacters->False],
+       -540.76184343,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"95", "29.254765025118274`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76181861\"\>",
+        ShowStringCharacters->False],
+       -540.76181861,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"96", "29.340356324961874`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76178601\"\>",
+        ShowStringCharacters->False],
+       -540.76178601,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"97", "29.346394974976477`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76178371\"\>",
+        ShowStringCharacters->False],
+       -540.76178371,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"98", "29.358183470075062`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76177922\"\>",
+        ShowStringCharacters->False],
+       -540.76177922,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"99", "29.387195245106284`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76176817\"\>",
+        ShowStringCharacters->False],
+       -540.76176817,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"100", "29.444142339911764`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76174648\"\>",
+        ShowStringCharacters->False],
+       -540.76174648,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"101", "29.540419425173127`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7617098099999\"\>",
+        ShowStringCharacters->False],
+       -540.76170981,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"102", "29.547377000021243`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76170716\"\>",
+        ShowStringCharacters->False],
+       -540.76170716,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"103", "29.610100194931533`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76168327\"\>",
+        ShowStringCharacters->False],
+       -540.76168327,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"104", "29.759044810185287`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76162654\"\>",
+        ShowStringCharacters->False],
+       -540.76162654,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"105", "29.81617569013656`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76160478\"\>",
+        ShowStringCharacters->False],
+       -540.76160478,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"106", "29.82859430513804`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76160005\"\>",
+        ShowStringCharacters->False],
+       -540.76160005,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"107", "29.8451087001053`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76159376\"\>",
+        ShowStringCharacters->False],
+       -540.76159376,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"108", "29.85605703513437`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7615895899999\"\>",
+        ShowStringCharacters->False],
+       -540.76158959,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"109", "29.86217444991297`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76158726\"\>",
+        ShowStringCharacters->False],
+       -540.76158726,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"110", "29.9006117699592`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76157262\"\>",
+        ShowStringCharacters->False],
+       -540.76157262,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"111", "29.90667667499463`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76157031\"\>",
+        ShowStringCharacters->False],
+       -540.76157031,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"112", "29.926446690156638`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76156278\"\>",
+        ShowStringCharacters->False],
+       -540.76156278,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"113", "29.98468028008722`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7615406\"\>",
+        ShowStringCharacters->False],
+       -540.7615406,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"114", "30.082348879960023`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7615034000001\"\>",
+        ShowStringCharacters->False],
+       -540.7615034,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"115", "30.225123570095036`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7614490199999\"\>",
+        ShowStringCharacters->False],
+       -540.76144902,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"116", "30.340855609969992`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76140494\"\>",
+        ShowStringCharacters->False],
+       -540.76140494,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"117", "30.38919106510764`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76138653\"\>",
+        ShowStringCharacters->False],
+       -540.76138653,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"118", "30.44831732514939`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76136401\"\>",
+        ShowStringCharacters->False],
+       -540.76136401,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"119", "30.47105415497856`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7613553500001\"\>",
+        ShowStringCharacters->False],
+       -540.76135535,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"120", "30.47236690512449`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76135485\"\>",
+        ShowStringCharacters->False],
+       -540.76135485,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"121", "30.48292141513963`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76135083\"\>",
+        ShowStringCharacters->False],
+       -540.76135083,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"122", "30.57838459505382`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76131447\"\>",
+        ShowStringCharacters->False],
+       -540.76131447,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"123", "30.587311294971585`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76131107\"\>",
+        ShowStringCharacters->False],
+       -540.76131107,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"124", "30.688288025080794`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76127261\"\>",
+        ShowStringCharacters->False],
+       -540.76127261,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"125", "30.69230503998409`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76127108\"\>",
+        ShowStringCharacters->False],
+       -540.76127108,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"126", "30.696689625178976`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76126941\"\>",
+        ShowStringCharacters->False],
+       -540.76126941,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"127", "30.70327963003399`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7612669000001\"\>",
+        ShowStringCharacters->False],
+       -540.7612669,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"128", "30.754056800019214`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76124756\"\>",
+        ShowStringCharacters->False],
+       -540.76124756,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"129", "30.804387634948853`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7612283900001\"\>",
+        ShowStringCharacters->False],
+       -540.76122839,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"130", "30.84655316496776`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76121233\"\>",
+        ShowStringCharacters->False],
+       -540.76121233,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"131", "30.89375965510527`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7611943499999\"\>",
+        ShowStringCharacters->False],
+       -540.76119435,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"132", "30.959318390175554`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76116938\"\>",
+        ShowStringCharacters->False],
+       -540.76116938,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"133", "31.03595673508056`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7611401900001\"\>",
+        ShowStringCharacters->False],
+       -540.76114019,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"134", "31.06987819512625`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76112727\"\>",
+        ShowStringCharacters->False],
+       -540.76112727,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"135", "31.078279794925947`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76112407\"\>",
+        ShowStringCharacters->False],
+       -540.76112407,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"136", "31.113225200186946`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7611107599999\"\>",
+        ShowStringCharacters->False],
+       -540.76111076,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"137", "31.15108491007345`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76109634\"\>",
+        ShowStringCharacters->False],
+       -540.76109634,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"138", "31.16253209019976`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76109198\"\>",
+        ShowStringCharacters->False],
+       -540.76109198,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"139", "31.29953067993148`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7610398000001\"\>",
+        ShowStringCharacters->False],
+       -540.7610398,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"140", "31.360783595167845`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7610164699999\"\>",
+        ShowStringCharacters->False],
+       -540.76101647,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"141", "31.467615190145864`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76097578\"\>",
+        ShowStringCharacters->False],
+       -540.76097578,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"142", "31.469768100062822`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7609749600001\"\>",
+        ShowStringCharacters->False],
+       -540.76097496,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"143", "31.54514620516204`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76094625\"\>",
+        ShowStringCharacters->False],
+       -540.76094625,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"144", "31.557223505191246`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76094165\"\>",
+        ShowStringCharacters->False],
+       -540.76094165,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"145", "31.597577439966983`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76092628\"\>",
+        ShowStringCharacters->False],
+       -540.76092628,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"146", "31.609575974933705`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7609217100001\"\>",
+        ShowStringCharacters->False],
+       -540.76092171,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"147", "31.613776774982796`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76092011\"\>",
+        ShowStringCharacters->False],
+       -540.76092011,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"148", "31.620550564983603`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76091753\"\>",
+        ShowStringCharacters->False],
+       -540.76091753,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"149", "31.790105355170397`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76085295\"\>",
+        ShowStringCharacters->False],
+       -540.76085295,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"150", "31.947819139918465`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76079288\"\>",
+        ShowStringCharacters->False],
+       -540.76079288,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"151", "31.950444639911836`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7607918800001\"\>",
+        ShowStringCharacters->False],
+       -540.76079188,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"152", "32.18411413991885`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76070288\"\>",
+        ShowStringCharacters->False],
+       -540.76070288,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"153", "32.22536074510424`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76068717\"\>",
+        ShowStringCharacters->False],
+       -540.76068717,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"154", "32.24833387012086`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76067842\"\>",
+        ShowStringCharacters->False],
+       -540.76067842,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"155", "32.28280668500696`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76066529\"\>",
+        ShowStringCharacters->False],
+       -540.76066529,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"156", "32.33363636503384`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76064593\"\>",
+        ShowStringCharacters->False],
+       -540.76064593,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"157", "32.35120095993875`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76063924\"\>",
+        ShowStringCharacters->False],
+       -540.76063924,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"158", "32.36060024993293`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76063566\"\>",
+        ShowStringCharacters->False],
+       -540.76063566,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"159", "32.39712095495116`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7606217500001\"\>",
+        ShowStringCharacters->False],
+       -540.76062175,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"160", "32.5051602799918`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7605806\"\>",
+        ShowStringCharacters->False],
+       -540.7605806,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"161", "32.5155047501388`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76057666\"\>",
+        ShowStringCharacters->False],
+       -540.76057666,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"162", "32.53740142019694`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7605683199999\"\>",
+        ShowStringCharacters->False],
+       -540.76056832,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"163", "32.673297299949354`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7605165600001\"\>",
+        ShowStringCharacters->False],
+       -540.76051656,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"164", "32.98767467010481`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76039682\"\>",
+        ShowStringCharacters->False],
+       -540.76039682,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"165", "32.99959444000905`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76039228\"\>",
+        ShowStringCharacters->False],
+       -540.76039228,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"166", "33.1539213300552`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7603335\"\>",
+        ShowStringCharacters->False],
+       -540.7603335,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"167", "33.22974576991152`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76030462\"\>",
+        ShowStringCharacters->False],
+       -540.76030462,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"168", "33.315179539928636`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7602720800001\"\>",
+        ShowStringCharacters->False],
+       -540.76027208,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"169", "33.41003885496076`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76023595\"\>",
+        ShowStringCharacters->False],
+       -540.76023595,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"170", "33.53989608499705`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76018649\"\>",
+        ShowStringCharacters->False],
+       -540.76018649,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"171", "33.54695867992848`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7601838000001\"\>",
+        ShowStringCharacters->False],
+       -540.7601838,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"172", "33.664108490032675`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76013918\"\>",
+        ShowStringCharacters->False],
+       -540.76013918,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"173", "33.669096940109625`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76013728\"\>",
+        ShowStringCharacters->False],
+       -540.76013728,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"174", "33.77779264007398`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76009588\"\>",
+        ShowStringCharacters->False],
+       -540.76009588,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"175", "33.78514403993603`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76009308\"\>",
+        ShowStringCharacters->False],
+       -540.76009308,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"176", "33.841802330109374`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7600714999999\"\>",
+        ShowStringCharacters->False],
+       -540.7600715,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"177", "33.84781472510315`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76006921\"\>",
+        ShowStringCharacters->False],
+       -540.76006921,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"178", "33.91723294495176`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.76004277\"\>",
+        ShowStringCharacters->False],
+       -540.76004277,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"179", "33.96205022998487`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7600257\"\>",
+        ShowStringCharacters->False],
+       -540.7600257,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"180", "33.99303113008574`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7600139\"\>",
+        ShowStringCharacters->False],
+       -540.7600139,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"181", "34.15121750491022`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75995365\"\>",
+        ShowStringCharacters->False],
+       -540.75995365,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"182", "34.25925682995086`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7599125\"\>",
+        ShowStringCharacters->False],
+       -540.7599125,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"183", "34.27440596502902`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75990673\"\>",
+        ShowStringCharacters->False],
+       -540.75990673,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"184", "34.28963386516966`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7599009299999\"\>",
+        ShowStringCharacters->False],
+       -540.75990093,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"185", "34.433773815193774`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7598460299999\"\>",
+        ShowStringCharacters->False],
+       -540.75984603,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"186", "34.43710820015252`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75984476\"\>",
+        ShowStringCharacters->False],
+       -540.75984476,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"187", "34.475939344914195`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75982997\"\>",
+        ShowStringCharacters->False],
+       -540.75982997,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"188", "34.50476733509811`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75981899\"\>",
+        ShowStringCharacters->False],
+       -540.75981899,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"189", "34.59437565014349`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75978486\"\>",
+        ShowStringCharacters->False],
+       -540.75978486,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"190", "34.6590417151026`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7597602299999\"\>",
+        ShowStringCharacters->False],
+       -540.75976023,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"191", "34.75269330007211`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75972456\"\>",
+        ShowStringCharacters->False],
+       -540.75972456,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"192", "34.78737615512483`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75971135\"\>",
+        ShowStringCharacters->False],
+       -540.75971135,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"193", "34.94852934491496`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75964997\"\>",
+        ShowStringCharacters->False],
+       -540.75964997,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"194", "35.140637180083615`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7595768\"\>",
+        ShowStringCharacters->False],
+       -540.7595768,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"195", "35.20412177000094`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75955262\"\>",
+        ShowStringCharacters->False],
+       -540.75955262,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"196", "35.20750866500134`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75955133\"\>",
+        ShowStringCharacters->False],
+       -540.75955133,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"197", "35.211394405098986`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7595498499999\"\>",
+        ShowStringCharacters->False],
+       -540.75954985,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"198", "35.22580840019094`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75954436\"\>",
+        ShowStringCharacters->False],
+       -540.75954436,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"203", "35.297878375053756`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75951691\"\>",
+        ShowStringCharacters->False],
+       -540.75951691,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"199", "35.36488113507562`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7594913900001\"\>",
+        ShowStringCharacters->False],
+       -540.75949139,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"200", "35.37260010493077`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7594884500001\"\>",
+        ShowStringCharacters->False],
+       -540.75948845,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"201", "35.37446420991711`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75948774\"\>",
+        ShowStringCharacters->False],
+       -540.75948774,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"202", "35.38451987513349`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75948391\"\>",
+        ShowStringCharacters->False],
+       -540.75948391,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"204", "35.4427797200849`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75946172\"\>",
+        ShowStringCharacters->False],
+       -540.75946172,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"205", "35.48967114997248`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75944386\"\>",
+        ShowStringCharacters->False],
+       -540.75944386,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"206", "35.52868608017843`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.759429\"\>",
+        ShowStringCharacters->False],
+       -540.759429,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"207", "35.55013641518099`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7594208299999\"\>",
+        ShowStringCharacters->False],
+       -540.75942083,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"208", "35.68114886493976`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75937093\"\>",
+        ShowStringCharacters->False],
+       -540.75937093,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"209", "35.686557395051466`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75936887\"\>",
+        ShowStringCharacters->False],
+       -540.75936887,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"210", "35.834163005138464`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7593126499999\"\>",
+        ShowStringCharacters->False],
+       -540.75931265,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"211", "35.92106705512799`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7592795499999\"\>",
+        ShowStringCharacters->False],
+       -540.75927955,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"212", "35.99077408020571`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.759253\"\>",
+        ShowStringCharacters->False],
+       -540.759253,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"213", "36.01204063006247`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7592449\"\>",
+        ShowStringCharacters->False],
+       -540.7592449,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"214", "36.04864010014319`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75923096\"\>",
+        ShowStringCharacters->False],
+       -540.75923096,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"215", "36.06082241995722`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75922632\"\>",
+        ShowStringCharacters->False],
+       -540.75922632,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"216", "36.06171509006839`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75922598\"\>",
+        ShowStringCharacters->False],
+       -540.75922598,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"217", "36.07872833013289`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7592194999999\"\>",
+        ShowStringCharacters->False],
+       -540.7592195,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"218", "36.14838284516895`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75919297\"\>",
+        ShowStringCharacters->False],
+       -540.75919297,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"219", "36.18603251518732`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7591786299999\"\>",
+        ShowStringCharacters->False],
+       -540.75917863,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"220", "36.2309023099636`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75916154\"\>",
+        ShowStringCharacters->False],
+       -540.75916154,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"221", "36.30827579515329`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75913207\"\>",
+        ShowStringCharacters->False],
+       -540.75913207,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"222", "36.313815600070654`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75912996\"\>",
+        ShowStringCharacters->False],
+       -540.75912996,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"223", "36.33613235016355`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7591214599999\"\>",
+        ShowStringCharacters->False],
+       -540.75912146,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"224", "36.34765829505386`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75911707\"\>",
+        ShowStringCharacters->False],
+       -540.75911707,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"225", "36.43133298016795`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7590852\"\>",
+        ShowStringCharacters->False],
+       -540.7590852,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"226", "36.45958336019214`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7590744399999\"\>",
+        ShowStringCharacters->False],
+       -540.75907444,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"227", "36.5084701701702`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75905582\"\>",
+        ShowStringCharacters->False],
+       -540.75905582,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"228", "36.51744938012962`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7590524\"\>",
+        ShowStringCharacters->False],
+       -540.7590524,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"229", "36.603487015028804`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75901963\"\>",
+        ShowStringCharacters->False],
+       -540.75901963,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"230", "36.633706520122644`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75900812\"\>",
+        ShowStringCharacters->False],
+       -540.75900812,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"231", "36.666420250105716`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75899566\"\>",
+        ShowStringCharacters->False],
+       -540.75899566,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"232", "36.69516947492866`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7589847100001\"\>",
+        ShowStringCharacters->False],
+       -540.75898471,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"233", "36.755162150060755`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75896186\"\>",
+        ShowStringCharacters->False],
+       -540.75896186,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"234", "36.76894602495133`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75895661\"\>",
+        ShowStringCharacters->False],
+       -540.75895661,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"235", "36.77700631007724`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75895354\"\>",
+        ShowStringCharacters->False],
+       -540.75895354,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"236", "36.80525669010143`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75894278\"\>",
+        ShowStringCharacters->False],
+       -540.75894278,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"237", "36.854747364961554`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75892393\"\>",
+        ShowStringCharacters->False],
+       -540.75892393,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"238", "36.89423488494543`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7589088900001\"\>",
+        ShowStringCharacters->False],
+       -540.75890889,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"239", "37.02340948503718`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75885969\"\>",
+        ShowStringCharacters->False],
+       -540.75885969,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"240", "37.068699360146695`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7588424399999\"\>",
+        ShowStringCharacters->False],
+       -540.75884244,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"241", "37.068883144994004`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75884237\"\>",
+        ShowStringCharacters->False],
+       -540.75884237,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"242", "37.099365199997635`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75883076\"\>",
+        ShowStringCharacters->False],
+       -540.75883076,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"243", "37.16051309515069`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75880747\"\>",
+        ShowStringCharacters->False],
+       -540.75880747,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"244", "37.20120834519719`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7587919699999\"\>",
+        ShowStringCharacters->False],
+       -540.75879197,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"245", "37.274144735150344`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7587641899999\"\>",
+        ShowStringCharacters->False],
+       -540.75876419,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"246", "37.29176184009691`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75875748\"\>",
+        ShowStringCharacters->False],
+       -540.75875748,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"247", "37.32526322010784`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7587447199999\"\>",
+        ShowStringCharacters->False],
+       -540.75874472,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"248", "37.35445877998637`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7587336000001\"\>",
+        ShowStringCharacters->False],
+       -540.7587336,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"249", "37.434405255127785`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7587031499999\"\>",
+        ShowStringCharacters->False],
+       -540.75870315,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"250", "37.43514039511399`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75870287\"\>",
+        ShowStringCharacters->False],
+       -540.75870287,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"251", "37.4840797151337`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75868423\"\>",
+        ShowStringCharacters->False],
+       -540.75868423,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"252", "37.493163945176434`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75868077\"\>",
+        ShowStringCharacters->False],
+       -540.75868077,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"253", "37.52025910517966`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75867045\"\>",
+        ShowStringCharacters->False],
+       -540.75867045,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"254", "37.52233325003414`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75866966\"\>",
+        ShowStringCharacters->False],
+       -540.75866966,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"255", "37.53787621012623`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.75866374\"\>",
+        ShowStringCharacters->False],
+       -540.75866374,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]},
+    {"256", "37.557226144954996`", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"-540.7586563700001\"\>",
+        ShowStringCharacters->False],
+       -540.75865637,
+       AutoDelete->True],
+      NumberForm[#, 
+       DirectedInfinity[1], ExponentFunction -> (Null& )]& ]}
+   },
+   GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+   GridBoxSpacings->{"Columns" -> {
+       Offset[0.27999999999999997`], {
+        Offset[2.0999999999999996`]}, 
+       Offset[0.27999999999999997`]}, "Rows" -> {
+       Offset[0.2], {
+        Offset[0.4]}, 
+       Offset[0.2]}}],
+  Function[BoxForm`e$, 
+   TableForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{
+  3.9749027399485035`*^9, 3.9749032422453823`*^9, 3.974903635193983*^9, 
+   3.974903816046818*^9, {3.9749040370228786`*^9, 3.9749041016833897`*^9}, 
+   3.977307328779707*^9, 3.9773074776395607`*^9, 3.9773077242034073`*^9, 
+   3.977307792782526*^9, 3.9773080154740963`*^9, 3.977308074718628*^9, 
+   3.9773081870979767`*^9, 3.977308249155945*^9, 3.9773083580126057`*^9, 
+   3.9773084011466484`*^9, 3.9773118490414677`*^9, 3.977311903013193*^9, 
+   3.9773120681287155`*^9, 3.977312120201969*^9, 3.9773121806033382`*^9, 
+   3.977312245814417*^9, 3.9773123483716774`*^9, 3.977312408345457*^9, 
+   3.9773125258116436`*^9, 3.977312637772972*^9, 3.9773126864233475`*^9, 
+   3.977312788430916*^9, 3.9773128371612644`*^9, 3.9798334980670967`*^9, 
+   3.979919747166132*^9, 3.979920101434828*^9, 3.979920161589306*^9, 
+   3.979920259405884*^9, 3.9799206217676735`*^9, {3.980160825707182*^9, 
+   3.980160831023136*^9}, 3.980160989811775*^9, 3.980161385500349*^9, 
+   3.980161521644367*^9, 3.9801616740699806`*^9, {3.980161735240139*^9, 
+   3.980161763098057*^9}, {3.9801621249852047`*^9, 3.9801621449495335`*^9}, 
+   3.9801621794233265`*^9},
+ CellLabel->
+  "Out[119]//TableForm=",ExpressionUUID->"9371e4e3-dde2-4b43-8603-\
+c1a0a2308b7c"]
+}, Open  ]]
+},
+WindowSize->{1440, 741.75},
+WindowMargins->{{816.75, Automatic}, {90.32142857142856, Automatic}},
+Magnification:>1. Inherited,
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"91c9d73b-ef30-2845-8264-33f0cadcc1fb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 2897, 43, 47, "Input",ExpressionUUID->"1ea68554-78b1-4c1c-9a64-559acfe9765e"],
+Cell[3454, 65, 1256, 27, 85, "Input",ExpressionUUID->"d1fb141e-1b1e-401e-a752-4839467e7b88"],
+Cell[4713, 94, 851, 20, 104, "Input",ExpressionUUID->"752414e1-c4f3-4846-8974-f24ae7ccc400"],
+Cell[5567, 116, 573, 14, 47, "Input",ExpressionUUID->"b6ccb478-0093-4b2c-8c24-d299a2e78c1a"],
+Cell[CellGroupData[{
+Cell[6165, 134, 1791, 38, 142, "Input",ExpressionUUID->"cb948727-1559-49aa-ada2-1ea887f232a0"],
+Cell[7959, 174, 20333, 406, 257, "Output",ExpressionUUID->"54a649f1-59c0-2f4a-b9aa-454eea4a52d2"]
+}, Open  ]],
+Cell[28307, 583, 906, 25, 47, "Input",ExpressionUUID->"8e25951b-c5df-c340-87df-f4ac909798ee"],
+Cell[CellGroupData[{
+Cell[29238, 612, 1870, 41, 142, "Input",ExpressionUUID->"f005f7a6-9a92-8540-9a61-3b6e6bf3abc3"],
+Cell[31111, 655, 19776, 398, 257, "Output",ExpressionUUID->"8ca323e2-50c7-f045-9143-1ff4236cc23d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[50924, 1058, 1027, 27, 47, "Input",ExpressionUUID->"085f14fe-77a0-7e40-ab87-75cad1eae8fa"],
+Cell[51954, 1087, 74578, 2336, 4329, "Output",ExpressionUUID->"9371e4e3-dde2-4b43-8603-c1a0a2308b7c"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
